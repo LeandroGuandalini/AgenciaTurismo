@@ -1,0 +1,13 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.Clientes.DetailsModel
+@{ ViewData["Title"] = "Detalhes do Cliente"; }
+<h2>Detalhes do Cliente</h2>
+<dl class="row">
+    <dt class="col-sm-3">Nome</dt>
+    <dd class="col-sm-9">@Model.Cliente?.Nome</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Cliente?.Email</dd>
+    <dt class="col-sm-3">Total de Reservas</dt>
+    <dd class="col-sm-9">@Model.Cliente?.Reservas.Count</dd>
+</dl>
+<a asp-page="Index" class="btn btn-secondary">Voltar</a>

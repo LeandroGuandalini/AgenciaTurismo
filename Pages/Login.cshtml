@@ -1,0 +1,45 @@
+@page
+@model AgenciaTurismo.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <title>Login - Agência de Turismo</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4>🌍 Agência de Turismo</h4>
+                    </div>
+                    <div class="card-body">
+                        @if (!string.IsNullOrEmpty(Model.Erro))
+                    {
+                        <div class="alert alert-danger">@Model.Erro</div>
+                    }
+                        <form method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Usuário</label>
+                                <input name="usuario" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Senha</label>
+                                <input name="senha" type="password" class="form-control" required />
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
+                        <small class="text-muted d-block mt-2 text-center">Usuário: admin | Senha: 1234</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

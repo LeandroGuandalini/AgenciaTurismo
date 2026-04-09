@@ -1,0 +1,22 @@
+﻿@page
+@model AgenciaTurismo.Pages.Reservas.IndexModel
+@{ ViewData["Title"] = "Reservas"; }
+<h2>📋 Reservas</h2>
+<a asp-page="Create" class="btn btn-primary mb-3">+ Nova Reserva</a>
+<table class="table table-striped">
+    <thead><tr><th>Cliente</th><th>Pacote</th><th>Data Reserva</th><th>Ações</th></tr></thead>
+    <tbody>
+        @foreach (var r in Model.Reservas)
+    {
+        <tr>
+            <td>@r.Cliente?.Nome</td>
+            <td>@r.PacoteTuristico?.Titulo</td>
+            <td>@r.DataReserva.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>
+                <a asp-page="Details" asp-route-id="@r.Id" class="btn btn-sm btn-info">Detalhes</a>
+                <a asp-page="Delete" asp-route-id="@r.Id" class="btn btn-sm btn-danger">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

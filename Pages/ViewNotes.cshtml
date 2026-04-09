@@ -1,0 +1,48 @@
+﻿@page
+@model AgenciaTurismo.Pages.ViewNotesModel
+@{ ViewData["Title"] = "Notas"; }
+<h2>📝 Sistema de Notas</h2>
+
+<div class="card mb-4">
+    <div class="card-header">Nova Anotação</div>
+    <div class="card-body">
+        @if (!string.IsNullOrEmpty(Model.Mensagem))
+        {
+        <div class="alert alert-success">@Model.Mensagem</div>
+        }
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Nome do arquivo</label>
+                <input name="nomeArquivo" class="form-control" placeholder="Ex: nota1" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Conteúdo</label>
+                <textarea name="conteudo" class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar Nota</button>
+        </form>
+    </div>
+</div>
+
+<h4>Arquivos Disponíveis</h4>
+@if (Model.Arquivos.Any())
+{
+<div class="list-group mb-3">
+    @foreach (var f in Model.Arquivos)
+        {
+    <a asp-page="ViewNotes" asp-route-arquivo="@f" class="list-group-item list-group-item-action">
+        📄 @f
+    </a>
+        }
+</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ConteudoSelecionado))
+{
+<div class="card">
+    <div class="card-header">📄 @Model.ArquivoSelecionado</div>
+    <div class="card-body">
+        <pre class="bg-light p-3 rounded">@Model.ConteudoSelecionado</pre>
+    </div>
+</div>
+}

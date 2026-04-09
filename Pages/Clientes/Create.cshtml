@@ -1,0 +1,18 @@
+@page
+@model AgenciaTurismo.Pages.Clientes.CreateModel
+@{ ViewData["Title"] = "Novo Cliente"; }
+<h2>Novo Cliente</h2>
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Cliente.Nome" class="form-label"></label>
+        <input asp-for="Cliente.Nome" class="form-control" />
+        <span asp-validation-for="Cliente.Nome" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Cliente.Email" class="form-label"></label>
+        <input asp-for="Cliente.Email" class="form-control" />
+        <span asp-validation-for="Cliente.Email" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-page="Index" class="btn btn-secondary">Voltar</a>
+</form>

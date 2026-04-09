@@ -1,0 +1,25 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.Pacotes.DetailsModel
+@{ ViewData["Title"] = "Detalhes do Pacote"; }
+<h2>Detalhes do Pacote</h2>
+<dl class="row">
+    <dt class="col-sm-3">Título</dt>
+    <dd class="col-sm-9">@Model.Pacote?.Titulo</dd>
+    <dt class="col-sm-3">Data de Início</dt>
+    <dd class="col-sm-9">@Model.Pacote?.DataInicio.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Capacidade Máxima</dt>
+    <dd class="col-sm-9">@Model.Pacote?.CapacidadeMaxima</dd>
+    <dt class="col-sm-3">Preço</dt>
+    <dd class="col-sm-9">@Model.Pacote?.Preco.ToString("C")</dd>
+    <dt class="col-sm-3">Reservas</dt>
+    <dd class="col-sm-9">@Model.Pacote?.Reservas.Count</dd>
+    <dt class="col-sm-3">Destinos</dt>
+    <dd class="col-sm-9">
+        @if (Model.Pacote?.Destinos.Any() == true)
+        {
+        @string.Join(", ", Model.Pacote.Destinos.Select(d => d.Nome))
+        }
+        else { <span class="text-muted">Nenhum destino cadastrado</span> }
+    </dd>
+</dl>
+<a asp-page="Index" class="btn btn-secondary">Voltar</a>

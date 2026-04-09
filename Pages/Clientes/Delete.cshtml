@@ -1,0 +1,11 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.Clientes.DeleteModel
+@{ ViewData["Title"] = "Excluir Cliente"; }
+<h2>Excluir Cliente</h2>
+<div class="alert alert-warning">
+    Deseja excluir o cliente <strong>@Model.Cliente?.Nome</strong>? (exclusão lógica)
+</div>
+<form method="post">
+    <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,2 @@
+[FILE] 20:48:37 - Cliente 'aaaa' criado.
+[FILE] 20:48:46 - Pacote 'aaa' criado.

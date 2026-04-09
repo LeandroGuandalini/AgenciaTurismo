@@ -1,0 +1,23 @@
+﻿@page
+@model AgenciaTurismo.Pages.Clientes.IndexModel
+@{ ViewData["Title"] = "Clientes"; }
+<h2>👤 Clientes</h2>
+<a asp-page="Create" class="btn btn-primary mb-3">+ Novo Cliente</a>
+<table class="table table-striped">
+    <thead><tr><th>Nome</th><th>Email</th><th>Reservas</th><th>Ações</th></tr></thead>
+    <tbody>
+        @foreach (var c in Model.Clientes)
+    {
+        <tr>
+            <td>@c.Nome</td>
+            <td>@c.Email</td>
+            <td>@c.Reservas.Count</td>
+            <td>
+                <a asp-page="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-warning">Editar</a>
+                <a asp-page="Details" asp-route-id="@c.Id" class="btn btn-sm btn-info">Detalhes</a>
+                <a asp-page="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-danger">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

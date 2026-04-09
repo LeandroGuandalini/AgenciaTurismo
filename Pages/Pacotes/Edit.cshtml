@@ -1,0 +1,26 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.Pacotes.EditModel
+@{ ViewData["Title"] = "Editar Pacote"; }
+<h2>Editar Pacote</h2>
+<form method="post">
+    <input type="hidden" asp-for="Pacote.Id"/>
+    <div class="mb-3">
+        <label asp-for="Pacote.Titulo" class="form-label">Título</label>
+        <input asp-for="Pacote.Titulo" class="form-control"/>
+        <span asp-validation-for="Pacote.Titulo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Pacote.DataInicio" class="form-label">Data de Início</label>
+        <input asp-for="Pacote.DataInicio" type="date" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Pacote.CapacidadeMaxima" class="form-label">Capacidade Máxima</label>
+        <input asp-for="Pacote.CapacidadeMaxima" type="number" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Pacote.Preco" class="form-label">Preço (R$)</label>
+        <input asp-for="Pacote.Preco" type="number" step="0.01" class="form-control"/>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-page="Index" class="btn btn-secondary">Voltar</a>
+</form>

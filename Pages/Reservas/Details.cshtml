@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.Reservas.DetailsModel
+@{ ViewData["Title"] = "Detalhes da Reserva"; }
+<h2>Detalhes da Reserva</h2>
+<dl class="row">
+    <dt class="col-sm-3">Cliente</dt>
+    <dd class="col-sm-9">@Model.Reserva?.Cliente?.Nome</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Reserva?.Cliente?.Email</dd>
+    <dt class="col-sm-3">Pacote</dt>
+    <dd class="col-sm-9">@Model.Reserva?.PacoteTuristico?.Titulo</dd>
+    <dt class="col-sm-3">Data Início</dt>
+    <dd class="col-sm-9">@Model.Reserva?.PacoteTuristico?.DataInicio.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Data Reserva</dt>
+    <dd class="col-sm-9">@Model.Reserva?.DataReserva.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Preço do Pacote</dt>
+    <dd class="col-sm-9">@Model.Reserva?.PacoteTuristico?.Preco.ToString("C")</dd>
+</dl>
+<a asp-page="Index" class="btn btn-secondary">Voltar</a>

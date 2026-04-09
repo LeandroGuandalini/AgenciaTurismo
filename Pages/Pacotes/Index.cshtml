@@ -1,0 +1,26 @@
+@page
+@model AgenciaTurismo.Pages.Pacotes.IndexModel
+@{ ViewData["Title"] = "Pacotes Turísticos"; }
+<h2>🧳 Pacotes Turísticos</h2>
+<a asp-page="Create" class="btn btn-primary mb-3">+ Novo Pacote</a>
+<table class="table table-striped">
+    <thead><tr><th>Título</th><th>Data Início</th><th>Capacidade</th><th>Vagas</th><th>Preço</th><th>Ações</th></tr></thead>
+    <tbody>
+        @foreach (var p in Model.Pacotes)
+    {
+        var vagas = p.CapacidadeMaxima - p.Reservas.Count;
+        <tr>
+            <td>@p.Titulo</td>
+            <td>@p.DataInicio.ToString("dd/MM/yyyy")</td>
+            <td>@p.CapacidadeMaxima</td>
+            <td><span class="badge @(vagas > 0 ? "bg-success" : "bg-danger")">@vagas vagas</span></td>
+            <td>@p.Preco.ToString("C")</td>
+            <td>
+                <a asp-page="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-warning">Editar</a>
+                <a asp-page="Details" asp-route-id="@p.Id" class="btn btn-sm btn-info">Detalhes</a>
+                <a asp-page="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-danger">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
